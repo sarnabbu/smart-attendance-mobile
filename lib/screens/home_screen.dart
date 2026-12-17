@@ -71,11 +71,10 @@ class _HomeScreenState extends State<HomeScreen> {
                 borderRadius: BorderRadius.circular(18),
               ),
               child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
-                  _statBox('ថ្នាក់សរុប', '${_classes.length}'),
-                  _statBox('មកទាន់ (PRESENT)', '$presentCount'),
-                  _statBox('យឺត (LATE)', '$lateCount'),
+                  Expanded(child: _statBox('ថ្នាក់សរុប', '${_classes.length}')),
+                  Expanded(child: _statBox('មកទាន់', '$presentCount')),
+                  Expanded(child: _statBox('យឺត', '$lateCount')),
                 ],
               ),
             ),
@@ -147,10 +146,17 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Widget _statBox(String label, String val) {
     return Column(
+      mainAxisSize: MainAxisSize.min,
       children: [
         Text(val, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: Colors.white)),
         const SizedBox(height: 2),
-        Text(label, style: const TextStyle(fontSize: 11, color: Colors.white70)),
+        Text(
+          label,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          textAlign: TextAlign.center,
+          style: const TextStyle(fontSize: 11, color: Colors.white70),
+        ),
       ],
     );
   }

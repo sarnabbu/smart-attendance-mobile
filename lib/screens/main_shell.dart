@@ -55,13 +55,12 @@ class _MainShellState extends State<MainShell> {
             height: 64,
             padding: const EdgeInsets.symmetric(horizontal: 6),
             child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
-                _tabBtn(0, Icons.home_rounded, AppStrings.t('tabHome')),
-                _tabBtn(1, Icons.class_rounded, AppStrings.t('tabJoin')),
-                const SizedBox(width: 52),
-                _tabBtn(2, Icons.phone_android_rounded, AppStrings.t('tabDevice')),
-                _tabBtn(3, Icons.person_rounded, AppStrings.t('tabProfile')),
+                Expanded(child: _tabBtn(0, Icons.home_rounded, AppStrings.t('tabHome'))),
+                Expanded(child: _tabBtn(1, Icons.class_rounded, AppStrings.t('tabJoin'))),
+                const SizedBox(width: 56),
+                Expanded(child: _tabBtn(2, Icons.phone_android_rounded, AppStrings.t('tabDevice'))),
+                Expanded(child: _tabBtn(3, Icons.person_rounded, AppStrings.t('tabProfile'))),
               ],
             ),
           ),
@@ -77,7 +76,7 @@ class _MainShellState extends State<MainShell> {
       onTap: () => setState(() => _index = idx),
       borderRadius: BorderRadius.circular(12),
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+        padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 4),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -85,8 +84,10 @@ class _MainShellState extends State<MainShell> {
             const SizedBox(height: 2),
             Text(
               label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: TextStyle(
-                fontSize: 10.5,
+                fontSize: 10,
                 color: color,
                 fontWeight: active ? FontWeight.w700 : FontWeight.w500,
               ),
