@@ -149,7 +149,7 @@ class _QrCheckInScreenState extends State<QrCheckInScreen> {
                     height: 20,
                     child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2),
                   )
-                : const Text('ផ្ទៀងផ្ទាត់ & កត់ត្រាវត្តមាន (2-Step Check-In)'),
+                : Text(AppStrings.t('checkInBtn')),
           ),
         ],
       ),

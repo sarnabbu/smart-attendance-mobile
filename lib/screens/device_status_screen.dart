@@ -94,7 +94,7 @@ class _DeviceStatusScreenState extends State<DeviceStatusScreen> {
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        bound ? 'បានចងភ្ជាប់ទូរស័ព្ទរួចរាល់ (ACTIVE)' : 'មិនទាន់បានចងភ្ជាប់ទូរស័ព្ទទេ',
+                        bound ? AppStrings.t('deviceActive') : AppStrings.t('deviceNotBound'),
                         style: TextStyle(
                           fontWeight: FontWeight.w700,
                           fontSize: 15,
@@ -132,9 +132,9 @@ class _DeviceStatusScreenState extends State<DeviceStatusScreen> {
                   ),
                 ],
                 const SizedBox(height: 16),
-                const Text(
-                  '💡 បើអ្នកប្ដូរទូរស័ព្ទថ្មី សូមប្រាប់លោកគ្រូដោះសោឧបករណ៍តាម Web Portal (Form 07) រួចចុច «ចងភ្ជាប់ទូរស័ព្ទនេះឥឡូវ» ម្ដងទៀត។',
-                  style: TextStyle(color: AppColors.slate600, fontSize: 12.5),
+                Text(
+                  AppStrings.t('deviceResetTip'),
+                  style: const TextStyle(color: AppColors.slate600, fontSize: 12.5),
                 ),
               ],
             ),

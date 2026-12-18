@@ -72,9 +72,9 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               child: Row(
                 children: [
-                  Expanded(child: _statBox('ថ្នាក់សរុប', '${_classes.length}')),
-                  Expanded(child: _statBox('មកទាន់', '$presentCount')),
-                  Expanded(child: _statBox('យឺត', '$lateCount')),
+                  Expanded(child: _statBox(AppStrings.t('totalClasses'), '${_classes.length}')),
+                  Expanded(child: _statBox(AppStrings.t('present'), '$presentCount')),
+                  Expanded(child: _statBox(AppStrings.t('late'), '$lateCount')),
                 ],
               ),
             ),
@@ -83,15 +83,15 @@ class _HomeScreenState extends State<HomeScreen> {
               Text(_error!, style: const TextStyle(color: AppColors.danger)),
             ],
             const SizedBox(height: 18),
-            Text('ថ្នាក់រៀនរបស់ខ្ញុំ', style: Theme.of(context).textTheme.titleMedium),
+            Text(AppStrings.t('myClasses'), style: Theme.of(context).textTheme.titleMedium),
             const SizedBox(height: 8),
             if (_loading)
               const Center(child: Padding(padding: EdgeInsets.all(24), child: CircularProgressIndicator()))
             else if (_classes.isEmpty)
-              const Card(
+              Card(
                 child: Padding(
-                  padding: EdgeInsets.all(18),
-                  child: Text('មិនទាន់មានថ្នាក់រៀនទេ។ ចុច Tab «ចូលថ្នាក់» ដើម្បីវាយកូដ BBU-XXXX ពីលោកគ្រូ!'),
+                  padding: const EdgeInsets.all(18),
+                  child: Text(AppStrings.t('noClassesYet')),
                 ),
               )
             else
@@ -107,18 +107,18 @@ class _HomeScreenState extends State<HomeScreen> {
                       '${c['code'] ?? ''} — ${c['name'] ?? ''}',
                       style: const TextStyle(fontWeight: FontWeight.w700, color: AppColors.ocean900),
                     ),
-                    subtitle: Text('គ្រូបង្រៀន៖ ${c['teacherName'] ?? '-'}'),
+                    subtitle: Text('${AppStrings.t('teacherLabel')} ${c['teacherName'] ?? '-'}'),
                   ),
                 ),
               ),
             const SizedBox(height: 16),
-            Text('ប្រវត្តិវត្តមានថ្មីៗ', style: Theme.of(context).textTheme.titleMedium),
+            Text(AppStrings.t('recentHistory'), style: Theme.of(context).textTheme.titleMedium),
             const SizedBox(height: 8),
             if (!_loading && _history.isEmpty)
-              const Card(
+              Card(
                 child: Padding(
-                  padding: EdgeInsets.all(16),
-                  child: Text('មិនទាន់មានប្រវត្តិស្កេនវត្តមានទេ។ ចុចប៊ូតុង + នៅកណ្ដាលខាងក្រោមដើម្បីស្កេន QR!'),
+                  padding: const EdgeInsets.all(16),
+                  child: Text(AppStrings.t('noHistoryYet')),
                 ),
               )
             else

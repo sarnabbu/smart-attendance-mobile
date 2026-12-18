@@ -196,7 +196,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
             TextFormField(
               controller: _passCtrl,
               obscureText: true,
-              decoration: const InputDecoration(labelText: 'ពាក្យសម្ងាត់ (យ៉ាងតិច ៨ ខ្ទង់) *'),
+              decoration: InputDecoration(labelText: AppStrings.t('passwordMin8')),
               validator: (v) => (v == null || v.length < 8) ? 'ពាក្យសម្ងាត់ត្រូវមានយ៉ាងតិច ៨ ខ្ទង់' : null,
             ),
             const SizedBox(height: 20),

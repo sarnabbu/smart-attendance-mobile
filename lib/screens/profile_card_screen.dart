@@ -143,12 +143,12 @@ class _ProfileCardScreenState extends State<ProfileCardScreen> {
                   Card(
                     child: Column(
                       children: [
-                        ListTile(title: const Text('ឈ្មោះ'), trailing: Text('${_user!['name'] ?? '-'}')),
+                        ListTile(title: Text(AppStrings.t('lblName')), trailing: Text('${_user!['name'] ?? '-'}')),
                         const Divider(height: 1),
                         ListTile(
-                          title: const Text('លេខកាត BBU'),
+                          title: Text(AppStrings.t('lblCard')),
                           trailing: Text(
-                            hasCard ? '${_user!['studentCode']}' : 'បណ្ដោះអាសន្ន (គ្មានកាត)',
+                            hasCard ? '${_user!['studentCode']}' : AppStrings.t('lblTempCard'),
                             style: TextStyle(
                               fontWeight: FontWeight.w700,
                               color: hasCard ? AppColors.ocean700 : AppColors.warning,
@@ -156,11 +156,11 @@ class _ProfileCardScreenState extends State<ProfileCardScreen> {
                           ),
                         ),
                         const Divider(height: 1),
-                        ListTile(title: const Text('លេខទូរស័ព្ទ'), trailing: Text('${_user!['phone'] ?? '-'}')),
+                        ListTile(title: Text(AppStrings.t('lblPhone')), trailing: Text('${_user!['phone'] ?? '-'}')),
                         const Divider(height: 1),
-                        ListTile(title: const Text('ជំនាញសិក្សា'), trailing: Text('${_user!['major'] ?? '-'}')),
+                        ListTile(title: Text(AppStrings.t('lblMajor')), trailing: Text('${_user!['major'] ?? '-'}')),
                         const Divider(height: 1),
-                        ListTile(title: const Text('មហាវិទ្យាល័យ'), trailing: Text('${_user!['faculty'] ?? '-'}')),
+                        ListTile(title: Text(AppStrings.t('lblFaculty')), trailing: Text('${_user!['faculty'] ?? '-'}')),
                       ],
                     ),
                   ),
