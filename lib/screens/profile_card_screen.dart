@@ -1,8 +1,10 @@
 // OWNER: ខី វណ្ណារ៉ុង ONLY — Screen M6: Student Profile & Link BBU Card Later
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 import '../core/api_service.dart';
 import '../core/app_strings.dart';
 import '../core/app_theme.dart';
+import '../core/card_ocr_helper.dart';
 import 'login_screen.dart';
 
 class ProfileCardScreen extends StatefulWidget {
@@ -44,6 +46,29 @@ class _ProfileCardScreenState extends State<ProfileCardScreen> {
       if (mounted) setState(() => _error = ApiService.extractError(e));
     } finally {
       if (mounted) setState(() => _loading = false);
+    }
+  }
+
+  Future<void> _scanCardToFill() async {
+    setState(() => _linking = true);
+    try {
+      final d = await CardOcrHelper.scanAndParseCard(source: ImageSource.camera);
+      if (d != null && d['studentCode'] != null) {
+        _cardCtrl.text = d['studentCode'].toString();
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text('✅ ស្កេនបានលេខកាត៖ ${_cardCtrl.text}')),
+          );
+        }
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(ApiService.extractError(e))),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _linking = false);
     }
   }
 
@@ -132,9 +157,23 @@ class _ProfileCardScreenState extends State<ProfileCardScreen> {
                           ),
                         ),
                         const SizedBox(height: 10),
-                        ElevatedButton(
-                          onPressed: _linking ? null : _linkCard,
-                          child: Text(AppStrings.t('linkCardBtn')),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: OutlinedButton.icon(
+                                onPressed: _linking ? null : _scanCardToFill,
+                                icon: const Icon(Icons.camera_alt_outlined, size: 18),
+                                label: const Text('ស្កេនកាត OCR', maxLines: 1, overflow: TextOverflow.ellipsis),
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: ElevatedButton(
+                                onPressed: _linking ? null : _linkCard,
+                                child: Text(AppStrings.t('linkCardBtn'), maxLines: 1, overflow: TextOverflow.ellipsis),
+                              ),
+                            ),
+                          ],
                         ),
                       ],
                     ),

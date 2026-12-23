@@ -50,6 +50,8 @@ void main() {
     await tester.pumpWidget(_wrap(const QrCheckInScreen()));
     await tester.pump(const Duration(milliseconds: 100));
     expect(find.text('Scan QR Check-In'), findsOneWidget);
+    await tester.tap(find.byIcon(Icons.keyboard_alt_outlined));
+    await tester.pump(const Duration(milliseconds: 100));
     expect(find.text('Verify & Check-In (2-Step Flow)'), findsOneWidget);
     expect(tester.takeException(), isNull);
 

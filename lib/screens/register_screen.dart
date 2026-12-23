@@ -1,8 +1,10 @@
 // OWNER: ខី វណ្ណារ៉ុង ONLY — Screen M2: Student Registration (Card OCR or Temporary Profile)
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 import '../core/api_service.dart';
 import '../core/app_strings.dart';
 import '../core/app_theme.dart';
+import '../core/card_ocr_helper.dart';
 import '../core/device_helper.dart';
 import 'main_shell.dart';
 
@@ -36,6 +38,31 @@ class _RegisterScreenState extends State<RegisterScreen> {
     _passCtrl.dispose();
     _ocrRawCtrl.dispose();
     super.dispose();
+  }
+
+  Future<void> _scanCardWithCamera(ImageSource source) async {
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
+    try {
+      final d = await CardOcrHelper.scanAndParseCard(source: source);
+      if (d == null) return;
+      setState(() {
+        if (d['studentCode'] != null) _cardCtrl.text = d['studentCode'].toString();
+        if (d['name'] != null) _nameCtrl.text = d['name'].toString();
+        if (d['major'] != null) _majorCtrl.text = d['major'].toString();
+        if (d['faculty'] != null) _facultyCtrl.text = d['faculty'].toString();
+      });
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('✅ ស្កេន និងបំបែកព័ត៌មានកាត BBU ជោគជ័យ!')),
+      );
+    } catch (e) {
+      setState(() => _error = ApiService.extractError(e));
+    } finally {
+      if (mounted) setState(() => _loading = false);
+    }
   }
 
   Future<void> _parseOcrText() async {
@@ -128,22 +155,42 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       const Text(
-                        '🪪 BBU Card Offline OCR Parser (Sprint 2 នឹងភ្ជាប់កាមេរ៉ា ML Kit ផ្ទាល់)',
+                        '🪪 ស្កេនកាតនិស្សិត BBU (Offline ML Kit OCR Auto-Fill)',
                         style: TextStyle(fontWeight: FontWeight.w700, fontSize: 12.5, color: AppColors.ocean900),
                       ),
-                      const SizedBox(height: 8),
+                      const SizedBox(height: 10),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: ElevatedButton.icon(
+                              onPressed: _loading ? null : () => _scanCardWithCamera(ImageSource.camera),
+                              icon: const Icon(Icons.camera_alt_rounded, size: 18),
+                              label: const Text('ថតកាត BBU', maxLines: 1, overflow: TextOverflow.ellipsis),
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: OutlinedButton.icon(
+                              onPressed: _loading ? null : () => _scanCardWithCamera(ImageSource.gallery),
+                              icon: const Icon(Icons.photo_library_outlined, size: 18),
+                              label: const Text('រើសរូបកាត', maxLines: 1, overflow: TextOverflow.ellipsis),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 10),
                       TextField(
                         controller: _ocrRawCtrl,
-                        maxLines: 3,
+                        maxLines: 2,
                         decoration: const InputDecoration(
-                          hintText: 'Paste អត្ថបទពីកាត BBU ដើម្បីតេស្ត Auto-Fill...',
+                          hintText: 'ឬ Paste អត្ថបទ OCR ដើម្បីតេស្ត Auto-Fill...',
                         ),
                       ),
-                      const SizedBox(height: 8),
-                      OutlinedButton.icon(
+                      const SizedBox(height: 6),
+                      TextButton.icon(
                         onPressed: _loading ? null : _parseOcrText,
-                        icon: const Icon(Icons.document_scanner_outlined),
-                        label: const Text('បំបែកព័ត៌មានកាត Auto-Fill'),
+                        icon: const Icon(Icons.document_scanner_outlined, size: 18),
+                        label: const Text('បំបែកអត្ថបទ OCR Auto-Fill'),
                       ),
                     ],
                   ),
